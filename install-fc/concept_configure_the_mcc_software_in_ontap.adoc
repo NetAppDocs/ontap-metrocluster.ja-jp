@@ -2948,6 +2948,10 @@ mcc4-b2      mlx4_0          IB      Up     false     192.0.2.10  	ib2b
 
 
 
+* MetroCluster FC構成には常に4台のスイッチがあり、各サイトに2台ずつ配置されます。両サイトの4台のスイッチすべてでSNMPv3を設定する必要があります。
+* ONTAPでのSNMPv3ユーザー設定は、クラスター間で複製されません。両方のMetroClusterクラスターでONTAPの手順（手順1～4）を完了し、各クラスターの4つのスイッチそれぞれにユーザーを作成します。
+* FIPSモードが有効になっている場合、SNMPユーザーの認証またはプライバシープロトコルとして `none`を使用することはできません。 `none`オプションは、プロトコルプロンプトにもコマンド出力にも表示されません。
+* ONTAPは、スイッチの状態監視にEngineIDを使用しません。
 
 
 [CAUTION]
@@ -2970,7 +2974,7 @@ Controller_A_1::> security login create -user-or-group-name snmpv3user -applicat
 . サイトで必要に応じて、次のプロンプトに応答します。
 +
 
-NOTE: EngineID の場合は、*ENTER* を押してデフォルト値を割り当てます。
+NOTE: ONTAPはEngineIDを使用しません。EngineIDについては、デフォルト値を割り当てるために*ENTER*を押してください。
 
 +
 以下の出力はあくまで例示であり、ご使用の環境でサポートされている設定を選択してください。
@@ -3030,11 +3034,18 @@ node_A_1 SVM 4 snmpv3user     snmp        usm                   10.10.10.13
 
 4 entries were displayed.
 ----
-. スイッチのプロンプトで SNMPv3 を設定します。
+. スイッチプロンプトから、4台のスイッチそれぞれでSNMPv3を設定します：
 +
 [role="tabbed-block"]
 ====
-.Brocadeスイッチ（FOS 9.x）
+.Brocadeスイッチ（FOS 9.2以降）
+--
+`snmpconfig --add snmpv3 -index <index> -user <user_name> -groupname <rw/ro> -auth_proto <auth_protocol> -priv_proto <priv_protocol>`
+
+FOS 9.2以降では、コマンドで認証パスワードとプライバシーパスワードを指定する必要はありません。スイッチから入力を求められます。
+
+--
+.Brocadeスイッチ（FOS 9.0および9.1）
 --
 `snmpconfig --add snmpv3 -index <index> -user <user_name> -groupname <rw/ro> -auth_proto <auth_protocol> -auth_passwd <auth_password> -priv_proto <priv_protocol> -priv_passwd <priv_password>`
 
@@ -3151,7 +3162,8 @@ controller_A_1::> storage switch add -address 10.10.10.10
 「 storage switch show 」と表示されます
 
 +
-ポーリング間隔が 15 分であるため、すべてのデータが反映されるまで最大で 15 分かかる場合があります。
+
+NOTE: 15分間隔のポーリングのため、すべてのデータが反映されるまでに最大15分かかる場合があります。最初のポーリングが完了するまでは、スイッチのステータスが `unknown`と表示されるのは正常です。次のポーリングを待たずにスイッチ情報を手動で更新するには、advanced権限モードに切り替えて `storage switch refresh`を実行します。ONTAP 9.8以降を実行している場合は、代わりに `system switch fibre-channel refresh`を実行します。
 
 +
 次の例は、 MetroCluster FC スイッチが設定されたことを検証するコマンドを示しています。

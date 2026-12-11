@@ -5504,7 +5504,6 @@
   <block id="6d8346a61b76a8b57a9dd1d8b8188d3f" category="paragraph">ファブリック接続 MetroCluster 構成の FC スイッチを監視するには、いくつかの設定手順を追加で実行する必要があります。</block>
   <block id="04759fd0dd941282c27fc50325811bf9" category="paragraph">このコマンドは、 MetroCluster 構成の 4 つのスイッチすべてに対して繰り返す必要があります。</block>
   <block id="8fd1b65238476048c10111f6e529a033" category="paragraph">次の例は、 IP アドレスが 10.10.10.10 のスイッチを追加するコマンドを示しています。</block>
-  <block id="efbe90d99219bbc7f23bcd3a6bf83b67" category="paragraph">ポーリング間隔が 15 分であるため、すべてのデータが反映されるまで最大で 15 分かかる場合があります。</block>
   <block id="50e478be3ad6133f3ef6186d04be268e" category="paragraph">次の例は、 MetroCluster FC スイッチが設定されたことを検証するコマンドを示しています。</block>
   <block id="2cb2270e802d872bc52174cef7168741" category="paragraph">スイッチの World Wide Name （ WWN ；ワールドワイド名）が表示される場合は、 ONTAP ヘルスモニタを使用して FC スイッチに接続し、監視できます。</block>
   <block id="5b40bcb2b8f219e462b2be259c9f9ca0" category="paragraph">9.8 より前のバージョンの ONTAP を実行しているシステムでは、 MetroCluster 構成の FC-to-SAS ブリッジを監視するには、いくつかの特別な設定手順を実行する必要があります。</block>
@@ -6248,7 +6247,6 @@
   <block id="678e939686a32024b8f3da61fd748985" category="paragraph">次の例は、ネットワークポートの用途を示しています。</block>
   <block id="e96826849500e7c6adab84f1693eb72c" category="list-text">コントローラのプロンプトで各スイッチの SNMP ユーザを作成します。</block>
   <block id="bdad80eac4f87790930258d6cdf7b1dd" category="list-text">ログインエントリがスイッチごとに 1 つずつあることを確認します。</block>
-  <block id="00045154249cbebb0c448b3f16b85947" category="list-text">スイッチのプロンプトで SNMPv3 を設定します。</block>
   <block id="c3ba99ea78fe878c8116f93f8bc6caea" category="paragraph">9.8 より前のバージョンの ONTAP を実行しているシステムで FC-to-SAS ブリッジを使用している場合は、 MetroCluster 構成の FC-to-SAS ブリッジを監視するための特別な設定手順を実行する必要があります。</block>
   <block id="e46fed6c592057d60a87fb3d38fe0bdf" category="list-text">ブリッジが追加され、正しく設定されていることを確認します。</block>
   <block id="4e588a29bf7a5758c2948246b9400ed6" category="summary">ファブリック接続 MetroCluster 構成では、ノードが異なる場所に配置されます。この地理的な違いにより、災害からの保護が強化されます。ストレッチからファブリック接続 MetroCluster 構成に移行するには、 FC スイッチを追加し、必要に応じて FC-to-SAS ブリッジを追加する必要があります。</block>
@@ -10965,7 +10963,6 @@
   <block id="4fe0323b18610fc616e4b8a765b3e593" category="paragraph">最初にスイッチの電源をオンにする必要があります。サイトを再配置した場合は、前の手順で電源がオンになっている可能性があります。</block>
   <block id="2208c2a5a2ab4f46416b8dc29f446d2b" category="list-text">FCスイッチのISLを無効にします。</block>
   <block id="971572bd6aba77ed87a414025a289cb9" category="list-text">ストレージコントローラの電源をオンにし、<block ref="82b8350d28f0a14e36de1958b3be9205" prefix=" " category="inline-code"></block> プロンプト。コントローラが完全にブートしないようにする必要があります。</block>
-  <block id="b5b517b5bd160188f72a49194aee565c" category="paragraph">自動起動が有効になっている場合は、<block ref="08102569ee3581db669c9d763e14b983" prefix=" " category="inline-code"></block> コントローラの自動ブートを停止します。</block>
   <block id="235d6d36d1eabe510af7ea0ec5e96c6b" category="paragraph">次のコマンドを使用できます。<block ref="2aa3751083baf48c1e1ddef8df4ddcc3" prefix=" " category="inline-code"></block> ATTO CLIで、次の手順を実行します。</block>
   <block id="480cf83fd6c463ccef2ed2a9d0dce2c4" category="list-text">を入力します<block ref="bedfcd4488b13f5b7062e121a6a8baa5" prefix=" " category="inline-code"></block> コマンドを使用してポートを永続的に有効にします。サバイバーサイトにある両方のスイッチで実行する必要があります。</block>
   <block id="9f6a23c1abc971d714730192ce961b96" category="paragraph">の手順に従います <block ref="9c0d52e0ce7a57d643217990aba10043" category="inline-link-macro-rx"></block> MetroCluster 構成に応じて修復処理とスイッチバック処理を実行します。</block>
@@ -12691,7 +12688,6 @@
   <block id="4909f94e68644f4b8929d502b5ecffad" category="list-text">ONTAP Mediator が Linux ホスト上で設定され、動作している必要があります。</block>
   <block id="5a48f707e19c36416ef6eff0f5d83d11" category="list-text">ONTAP Mediator を使用した MetroCluster IP 構成の場合は、ONTAP Mediator が起動して動作していることを確認します。</block>
   <block id="7f35eaed1f76b042a28d0b2d509e2d06" category="list-text">ONTAP Mediator を使用した MetroCluster IP 構成の場合は、ONTAP Mediator の IP アドレスを取得します。</block>
-  <block id="39c789871bbddfdfff37230e0c6aa461" category="admonition">EngineID の場合は、*ENTER* を押してデフォルト値を割り当てます。</block>
   <block id="0fc80f14ab8b45ef10e0e44892619d77" category="doc">ONTAPメディエーターが計画外の自動スイッチオーバーをサポートする仕組み</block>
   <block id="1d3879377158a3eb01f004df2464ce87" category="paragraph">ONTAP Mediatorは、MetroCluster IPノードの状態情報を保存するためのメールボックスLUNを提供します。これらのLUNは、MetroClusterサイトとは物理的に分離されたLinuxホスト上で実行されるONTAP Mediatorと同じ場所に配置されます。MetroClusterIPノードは、メールボックス情報を使用してディザスタリカバリ（DR）パートナーの状態を監視し、災害発生時にMediator-assisted Unplanned Switchover（MAUSO）を実装できます。</block>
   <block id="2d65375dfa4df44be16a94af9f9abf58" category="list-text">*ONTAP Mediator を使用した MetroCluster IP 構成 (ONTAP 9.7 以降)*</block>
@@ -13858,7 +13854,6 @@
   <block id="ded8f2620d58acfd69775bc49e48b168" category="list-text">管理SVMで暗号化が有効になっている場合は、キー管理構成に応じた適切なコマンドを使用してキーをリストアします。</block>
   <block id="594c07221c5565837dffd5ce4580e7bb" category="admonition"><block ref="e7acb1ae14be0e5233d619851263fdae" prefix=" " category="inline-code"></block>コマンドの出力は、プラットフォームのモデルによって異なる場合があります。例えば、一部のプラットフォームでは、HA パートナーの行が出力に表示されない場合があります。</block>
   <block id="2348f32e5e421ab4ef22af7e7810041e" category="section-title">MetroCluster FC構成でのSNMPv3の設定</block>
-  <block id="0555d71723e207adf1d26aacd23fca99" category="open-title">Brocadeスイッチ（FOS 9.x）</block>
   <block id="52f25e0e1d7123b8e60a485a2591101f" category="paragraph">Fabric OS 9.0.1以降、SNMPv2はBrocadeスイッチのヘルスモニタリングではサポートされていません。代わりにSNMPv3を使用する必要があります。SNMPv3を使用している場合は、次のセクションに進む前にONTAPでSNMPv3を設定する必要があります。詳細については、<block ref="bccdc4729d6354379109b6753bfdc947" category="inline-xref-macro-rx"></block>を参照してください。</block>
   <block id="eede7d7d2eb026eb4a46711feb940141" category="paragraph">この手順を実行する前に、以下の情報をよく確認してください。</block>
   <block id="fded9116e1c7860c9efc9c570fc2b5fb" category="inline-link-macro">Brocade Fabric OS ソフトウェアアップグレードガイド、10.0.x - アップグレードまたはダウングレードの前提条件</block>
@@ -13939,10 +13934,7 @@
   <block id="020765b53f5b5a9bae58be6efb0832b7" category="paragraph">以下の表を使用して、お使いの機種が影響を受けるかどうかを確認してください。既存のプラットフォームが最初の列にリストされ、構成に追加するプラットフォームが2番目の列にリストされている場合、新しい DR グループを追加するには、構成内のすべてのノードで ONTAP 9.15.1P11 または ONTAP 9.16.1P4 以降（プラットフォームがサポートする ONTAP バージョンに応じて）が実行されている必要があります。</block>
   <block id="2da16daf711c30ffdccfb00d9124ff3e" category="list-text">*shared MetroCluster/HA ポート*を使用する古いプラットフォームモデルを、*shared クラスター/HA ポート*を使用する新しいプラットフォームモデルを含む MetroCluster に追加するシナリオはまれであり、ほとんどの組み合わせは影響を受けません。</block>
   <block id="9036e4a551e4d8f9c140b331b643bda7" category="inline-link-macro">サポートされているプラットフォームの組み合わせ</block>
-  <block id="5fef73d29b96ab699c1eb38940de2810" category="list-text">この表は、*shared MetroCluster/HA ポート*と*共有クラスタ/HA ポート*を使用するすべてのプラットフォームモデルを示しています。この手順では、すべての組み合わせがサポートされているわけではありません。お使いの移行の組み合わせがサポートされているかどうかを確認するには、<block ref="8d843f5fbaa6ab545e8dd5557634fad6" category="inline-link-macro-rx"></block>を参照してください。</block>
-  <block id="6f77dec9774bb68016b5a89bc584139f" category="list-text">この表は、*共有 MetroCluster/HA ポート*と*共有クラスタ/HA ポート*を使用するすべてのプラットフォームモデルを示しています。この手順では、すべての組み合わせがサポートされているわけではありません。<block ref="9823e60a325d02fc2db15489ab93bf24" category="inline-xref-macro-rx"></block>を参照して、お使いの拡張の組み合わせがサポートされているかどうかを確認してください。</block>
   <block id="94fd46a40c73a3bf69fc419517ec0c3c" category="paragraph">以下の表は、8ノードMetroCluster IP構成でサポートされるプラットフォームの組み合わせを示しています。</block>
-  <block id="2a24c722355bf7db1679e018b746b7b0" category="list-text">この表は、*共有 MetroCluster/HA ポート*と*共有クラスタ/HA ポート*を使用するすべてのプラットフォームモデルを示しています。この手順では、すべての組み合わせがサポートされているわけではありません。<block ref="69c5d8418076cf16192dc8b27a9666cd" category="inline-link-macro-rx"></block>を参照して、ご使用の更新の組み合わせがサポートされているかどうかを確認してください。</block>
   <block id="04fa61126d631fa1cb66d18aff511858" category="list-text">この手順を使用すると、NSOベースの自動スイッチオーバーおよびスイッチバックを使用して、4ノードMetroCluster FC構成のコントローラーをアップグレードできます。アグリゲート再配置（ARL）を使用してコントローラのアップグレードを実行する場合は、<block ref="2dcc0fc2978fe358e486022a4ab03dca" category="inline-link-macro-rx"></block>を参照してください。NSOベースの自動化手順を使用することをお勧めします。</block>
   <block id="f7f3cd01961c53f33c89b788147d8de3" category="list-text">古いコントローラーから切断されたその他の接続をすべて、新しいコントローラーモジュールにケーブルで接続してください。</block>
   <block id="2fb65189695e9496f507ebb44d5b6cb6" category="paragraph">スイッチバックを実行する前に、LIFが適切なノードとポートでホストされていることを確認してください。</block>
@@ -14410,10 +14402,6 @@
   <block id="6bd55190cc0a65555cf13d5cf60edc77" category="paragraph">4ノードのMetroCluster構成を永続的な8ノード構成に拡張する場合は、MDVボリュームの1つを新しいDRグループ内の任意のミラーリングされたアグリゲートに移動する必要があります。移動するMDVボリュームのサフィックスが<block ref="3254fb5b504a92168380bac219fc29ca" prefix=" " category="inline-code"></block>であるか<block ref="b0ba49340c52b617d8bb5e0f66b8e6dc" prefix=" " category="inline-code"></block>であるかは関係ありません。</block>
   <block id="512c3bde31153c80a98e9b5ec347b11a" category="list-text">[[step_1]]構成の健全性を確認します。</block>
   <block id="2ff6716e43264896ea2ac1acc2b979d2" category="list-text"><block ref="601df3435e384193565099a414178c21" category="inline-xref-macro-rx"></block> を繰り返して、MetroCluster構成が正常であることを確認します。</block>
-  <block id="5f444797ead217a29f43800dfabacfbf" category="list-text">システム更新を実行する際は、旧プラットフォームタイプと新プラットフォームタイプが一致している必要があります：</block>
-  <block id="ede59518e087cd94a05f8667d5654efc" category="list-text">FASシステムにFASシステムを、またはAFF A-SeriesにAFF A-Seriesを追加できます。</block>
-  <block id="91b0e1726a138b2c425045cdba0bdc83" category="list-text">FASシステムをAFF A-Seriesに、またはAFF A-SeriesをAFF C-Seriesに追加することはできません。</block>
-  <block id="274e643167d886697821940a9eae3ef3" category="list-text">システム拡張を行う場合、旧プラットフォームタイプと新プラットフォームタイプは必ず一致している必要があります：</block>
   <block id="6d6a8959fe8be022411cbc238fac0307" category="doc">ONTAP Mediator構成要件（MetroCluster IP構成向け）</block>
   <block id="f625c842c2b84a9996443c378f40b4d2" category="paragraph">MetroCluster IP構成でONTAPメディエーターを設定するには、環境が特定の要件を満たしている必要があります。</block>
   <block id="9a608ce32ab7de631be98c1f40c29177" category="paragraph">iSCSI と HTTPS の両方をサポートする ONTAP Mediator 、または HTTPS のみをサポートする ONTAP Mediator をインストールできます。詳細については、<block ref="b01c25df8caeed30ae2730b34801c824" category="inline-link-macro-rx"></block>を参照してください。</block>
@@ -14607,4 +14595,25 @@
   <block id="d32d5b0eb401273883444ec479100a71" category="paragraph">ルートアグリゲートプレックスがオフラインの場合は、ディザスタサイトからオンラインにします：</block>
   <block id="f85fb61bc25eb6f45e4c0694af0df745" category="list-text">残存サイトから、オフラインになっているすべてのプレックスをオンラインにします：</block>
   <block id="b909d0d71a62c66cc30531dbb7405c49" category="admonition">Cluster_Bルートアグリゲート（aggr0）のプレックスをオフラインにしないでください。</block>
+  <block id="7edb61e9b2a7a7b332181453212cc2b0" category="list-text">MetroCluster FC構成には常に4台のスイッチがあり、各サイトに2台ずつ配置されます。両サイトの4台のスイッチすべてでSNMPv3を設定する必要があります。</block>
+  <block id="a901ff5c7310b8b82fc7b206c64787eb" category="list-text">ONTAPでのSNMPv3ユーザー設定は、クラスター間で複製されません。両方のMetroClusterクラスターでONTAPの手順（手順1～4）を完了し、各クラスターの4つのスイッチそれぞれにユーザーを作成します。</block>
+  <block id="a49fedfc9535231cea6020f108fc6a3c" category="list-text">FIPSモードが有効になっている場合、SNMPユーザーの認証またはプライバシープロトコルとして<block ref="334c4a4c42fdb79d7ebc3e73b517e6f8" prefix=" " category="inline-code"></block>を使用することはできません。<block ref="334c4a4c42fdb79d7ebc3e73b517e6f8" prefix=" " category="inline-code"></block>オプションは、プロトコルプロンプトにもコマンド出力にも表示されません。</block>
+  <block id="7b91adfc9a4b1b5824e6b54552f766f2" category="list-text">ONTAPは、スイッチの状態監視にEngineIDを使用しません。</block>
+  <block id="b782bc11968a8140c3d6f63af8eb32a3" category="admonition">ONTAPはEngineIDを使用しません。EngineIDについては、デフォルト値を割り当てるために*ENTER*を押してください。</block>
+  <block id="754667b7ed0c445f94a875a6c9557ed4" category="list-text">スイッチプロンプトから、4台のスイッチそれぞれでSNMPv3を設定します：</block>
+  <block id="30b501de81c7e1df12024cffe15ca4d6" category="open-title">Brocadeスイッチ（FOS 9.2以降）</block>
+  <block id="b1f9069e6a49b7d628f194c4939f90e4" category="paragraph"><block ref="5a532001b6413d2a407d9e4a3a60dc3a" prefix="" category="inline-code"></block></block>
+  <block id="3026d7dbea69ee822b62e9b558486acd" category="paragraph">FOS 9.2以降では、コマンドで認証パスワードとプライバシーパスワードを指定する必要はありません。スイッチから入力を求められます。</block>
+  <block id="64a064b532d0ac49389cc3e4200b89c0" category="open-title">Brocadeスイッチ（FOS 9.0および9.1）</block>
+  <block id="939a8c4dc9570d55c3968064740da317" category="admonition">15分間隔のポーリングのため、すべてのデータが反映されるまでに最大15分かかる場合があります。最初のポーリングが完了するまでは、スイッチのステータスが<block ref="ad921d60486366258809553a3db49a4a" prefix=" " category="inline-code"></block>と表示されるのは正常です。次のポーリングを待たずにスイッチ情報を手動で更新するには、advanced権限モードに切り替えて<block ref="e30ad078ecdb55439280dc2d88b1ba0b" prefix=" " category="inline-code"></block>を実行します。ONTAP 9.8以降を実行している場合は、代わりに<block ref="a47a35efe868fceb3ab860ca0576c5d7" prefix=" " category="inline-code"></block>を実行します。</block>
+  <block id="a5bd5eaebd902614fbdad4620ecbb7fd" category="paragraph">自動ブートが開始された場合は、<block ref="08102569ee3581db669c9d763e14b983" prefix=" " category="inline-code"></block>を押してコントローラーの自動ブートを停止します。</block>
+  <block id="8035dc09e8a737b45cc83979e10cf64e" category="list-text">SSL証明書の詳細を表示します：</block>
+  <block id="e389db217baefbd4e2d486e21e428063" category="paragraph"><block ref="e69c92e0473a9bb90a5261bc2d342cc9" prefix="" category="inline-code"></block></block>
+  <block id="07e5dc496aadccc0e4e522829b1915ef" category="list-text">手順2で特定した証明書を、以下のコマンドを使用して検証します：</block>
+  <block id="f83c9c02534e8ff0c3ce64d2be7424f7" category="paragraph"><block ref="f0df7bf14e52c9323e8777107f6478c7" prefix="" category="inline-code"></block></block>
+  <block id="4bc18d630aa49456989860295dcf825c" category="paragraph">出力から、<block ref="4a7a6e0d0bdde0ac510e71c037486004" prefix=" " category="inline-code"></block>および<block ref="f00fa7ce3ed4de336fc0a0630d5aa663" prefix=" " category="inline-code"></block>の行を含む完全なPEM証明書ブロックを、後続のインポートのためにTiebreakerホスト上のファイルにコピーします：</block>
+  <block id="e93b2812471db44e21df23fb245e1c0d" category="list-text">ホスト上で以下のコマンドを実行し、見つかった証明書と一致することを確認してください：</block>
+  <block id="d3f746046e43e747bb3232c992dedbb7" category="list-text">この表は、*共有MetroCluster/HAポート*および*共有クラスタ/HAポート*を使用するすべてのAFFおよびFASプラットフォームモデルを示しています。この手順では、すべての組み合わせがサポートされているわけではありません。移行の組み合わせがサポートされているかどうかを確認するには、<block ref="8d843f5fbaa6ab545e8dd5557634fad6" category="inline-link-macro-rx"></block>を参照してください。</block>
+  <block id="7e42d3df8f1794e3146d84277cebc7ab" category="list-text">この表は、*共有MetroCluster/HAポート*および*共有クラスタ/HAポート*を使用するすべてのAFFおよびFASプラットフォームモデルを示しています。この手順では、すべての組み合わせがサポートされているわけではありません。拡張の組み合わせがサポートされているかどうかを確認するには、<block ref="9823e60a325d02fc2db15489ab93bf24" category="inline-xref-macro-rx"></block>を参照してください。</block>
+  <block id="b6520a8abf45f06ae5f7d61c206d30a2" category="list-text">この表は、*共有MetroCluster/HAポート*および*共有クラスタ/HAポート*を使用するすべてのAFFおよびFASプラットフォームモデルを示しています。この手順では、すべての組み合わせがサポートされているわけではありません。更新の組み合わせがサポートされているかどうかを確認するには、<block ref="69c5d8418076cf16192dc8b27a9666cd" category="inline-link-macro-rx"></block>を参照してください。</block>
 </blocks>
